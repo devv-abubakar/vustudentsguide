@@ -1,348 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VU Students Guide - Official Portal</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VU Students Guide | Download</title>
+<meta name="description" content="Download VU Students Guide, the free study app for Virtual University students, on Android and Windows.">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Poppins,system-ui,sans-serif;color:#fff;background:#0b0f2a;
+  min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;
+  padding:24px;
+}
+a{color:inherit;text-decoration:none}
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f4f7f6;
-            color: #2c2e3e;
-            overflow-x: hidden;
-        }
+/* Chalte hue rang (peeche ka mesh) */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.bg span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75;animation:move 18s ease-in-out infinite alternate}
+.bg span:nth-child(1){width:55vmax;height:55vmax;background:#2563eb;top:-20vmax;left:-15vmax}
+.bg span:nth-child(2){width:45vmax;height:45vmax;background:#7c3aed;bottom:-20vmax;right:-10vmax;animation-delay:-6s}
+.bg span:nth-child(3){width:35vmax;height:35vmax;background:#06b6d4;top:30%;left:45%;opacity:.45;animation-delay:-12s}
+@keyframes move{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+/* Bareek jaali, gehrai ke liye */
+.grid{position:fixed;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
 
-        /* Animations */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+/* Sheeshe jaisa card */
+.card{
+  width:min(560px,100%);text-align:center;padding:clamp(28px,5vw,48px) clamp(22px,5vw,44px);
+  border-radius:32px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}
 
-        /* Navbar - Premium Look */
-        .navbar {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            padding: 15px 50px;
-        }
-        .navbar-brand {
-            font-weight: 800;
-            color: #2f74ad !important;
-            font-size: 1.6rem;
-            letter-spacing: -0.5px;
-        }
-        .navbar-brand i { color: #8950fc; }
-        
-        /* Hero Section - Dark & Striking */
-        .hero-section {
-            padding: 160px 0 120px 0;
-            background: linear-gradient(135deg, #151f2f 0%, #2f74ad 100%);
-            color: white;
-            text-align: center;
-            position: relative;
-        }
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 25px;
-            letter-spacing: -1px;
-            animation: fadeInUp 0.8s ease-out;
-        }
-        .hero-title span {
-            color: #34bfa3; /* Teal accent */
-        }
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: #d1e3f8;
-            max-width: 650px;
-            margin: 0 auto 40px auto;
-            line-height: 1.7;
-            animation: fadeInUp 1s ease-out;
-        }
+.logo{width:clamp(76px,14vw,96px);aspect-ratio:1;margin:0 auto 20px;border-radius:26px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#3b82f6,#7c3aed);box-shadow:0 18px 40px -10px rgba(59,130,246,.7);
+  animation:float 5s ease-in-out infinite}
+.logo svg{width:55%;height:55%}
+@keyframes float{50%{transform:translateY(-8px) rotate(-3deg)}}
 
-        /* Premium Buttons */
-        .btn-wrapper { animation: fadeInUp 1.2s ease-out; }
-        .btn-custom {
-            padding: 14px 35px;
-            font-size: 1.15rem;
-            font-weight: 600;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            margin: 10px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .btn-custom i { margin-right: 8px; }
-        
-        /* Book Test Button */
-        .btn-light-custom {
-            background-color: #ffffff;
-            color: #2f74ad;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        .btn-light-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
-            color: #151f2f;
-            text-decoration: none;
-        }
-        
-        /* Start Test Button */
-        .btn-teal-custom {
-            background-color: #34bfa3;
-            color: white;
-            box-shadow: 0 10px 20px rgba(52, 191, 163, 0.3);
-        }
-        .btn-teal-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(52, 191, 163, 0.5);
-            color: white;
-            background-color: #2ca58d;
-            text-decoration: none;
-        }
+h1{font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.15}
+h1 span{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{margin-top:10px;font-size:clamp(14px,2.6vw,16px);color:rgba(255,255,255,.75)}
 
-        /* Features Section */
-        .features-section {
-            padding: 100px 0;
-            background-color: #f4f7f6;
-        }
-        .section-header {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #151f2f;
-            margin-bottom: 15px;
-        }
-        .feature-card {
-            padding: 40px 30px;
-            border-radius: 16px;
-            background: #ffffff;
-            text-align: center;
-            transition: all 0.4s ease;
-            border: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-            height: 100%;
-            position: relative;
-            overflow: hidden;
-        }
-        .feature-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, #8950fc, #2f74ad);
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-        }
-        .feature-card:hover::before { transform: scaleX(1); }
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-        }
-        .feature-icon-wrapper {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: #e0f0ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px auto;
-        }
-        .feature-icon {
-            font-size: 2rem;
-            color: #2f74ad;
-        }
-        .feature-title { font-weight: 700; font-size: 1.3rem; margin-bottom: 15px; color: #2c2e3e; }
+.btns{display:grid;gap:14px;margin-top:30px}
+.btn{position:relative;display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:20px;text-align:left;
+  transition:transform .25s,box-shadow .25s,background .25s;overflow:hidden}
+.btn svg{width:34px;height:34px;flex:none}
+.btn small{display:block;font-size:12px;opacity:.8;font-weight:500}
+.btn b{font-size:clamp(17px,3.4vw,20px);font-weight:700;line-height:1.2}
+.btn .arrow{margin-left:auto;font-size:22px;opacity:.7;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:hover .arrow{transform:translateX(5px)}
+.btn:active{transform:scale(.98)}
+/* Chamak jo button par se guzarti hai */
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+.windows::after{animation-delay:2s}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.android{background:#fff;color:#0b0f2a;box-shadow:0 14px 34px -12px rgba(255,255,255,.45)}
+.windows{background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 14px 34px -12px rgba(124,58,237,.8);border:1px solid rgba(255,255,255,.2)}
+.tag{position:absolute;top:10px;right:14px;font-size:10px;font-weight:700;letter-spacing:.3px;padding:2px 9px;border-radius:999px;background:#22c55e;color:#fff;display:none}
+.mine .tag{display:block}
+.mine .arrow{display:none}
 
-        /* App Banner Section - Vibrant */
-        .app-banner {
-            background: linear-gradient(135deg, #8950fc 0%, #733ce6 100%);
-            color: white;
-            padding: 80px 0;
-            text-align: center;
-            border-radius: 24px;
-            margin: 0 20px 80px 20px;
-            box-shadow: 0 20px 40px rgba(137, 80, 252, 0.3);
-        }
-        .app-banner h2 { font-weight: 800; font-size: 2.8rem; margin-bottom: 20px; }
-        .btn-google-play {
-            background-color: #ffffff;
-            color: #2c2e3e;
-            padding: 15px 35px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.2rem;
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
-            transition: all 0.3s;
-            margin-top: 30px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-        .btn-google-play:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
-            text-decoration: none;
-            color: #2c2e3e;
-        }
-        .btn-google-play i { font-size: 1.8rem; margin-right: 12px; color: #34A853; }
+.note{margin-top:20px;font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.7}
+.note b{color:rgba(255,255,255,.9);font-weight:600}
+.foot{margin-top:18px;font-size:12px;color:rgba(255,255,255,.45)}
+.foot a{text-decoration:underline;text-underline-offset:3px}
 
-        /* Modern Footer */
-        .footer {
-            background-color: #151f2f;
-            color: #a2a5b9;
-            padding: 60px 0 30px 0;
-        }
-        .contact-box {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            transition: background 0.3s;
-        }
-        .contact-box:hover { background: rgba(255, 255, 255, 0.1); }
-        .contact-icon {
-            font-size: 2rem;
-            margin-right: 20px;
-            color: #34bfa3;
-        }
-        .contact-info h5 { color: white; font-size: 1.1rem; font-weight: 600; margin-bottom: 2px; }
-        .contact-info a { color: #d1e3f8; text-decoration: none; font-size: 1rem; }
-        .contact-info a:hover { color: #34bfa3; }
-        
-        .footer-bottom {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-            font-size: 0.95rem;
-        }
-    </style>
+@media (max-height:640px){.logo{margin-bottom:12px}.btns{margin-top:20px}.note{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
 <body>
+<div class="bg"><span></span><span></span><span></span></div>
+<div class="grid"></div>
 
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap"></i> VU Students Guide</a>
-            <div class="ml-auto">
-                <a href="#contact" class="btn btn-outline-dark btn-sm rounded-pill px-4 font-weight-bold">Contact Support</a>
-            </div>
-        </div>
-    </nav>
+<main class="card">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg>
+  </div>
+  <h1>VU Students <span>Guide</span></h1>
+  <p class="sub">Free study app for Virtual University students</p>
 
-    <section class="hero-section">
-        <div class="container">
-            <h1 class="hero-title">Master Your <span>VU Exams</span></h1>
-            <p class="hero-subtitle">The ultimate examination portal and academic companion for Virtual University students. Experience real exam interfaces, analyze your preparation, and achieve top grades.</p>
-            
-            <div class="btn-wrapper">
-                <a href="book_test.html" class="btn-custom btn-light-custom">
-                    <i class="fas fa-calendar-check"></i> Book Mock Test
-                </a>
-                <a href="login.html" class="btn-custom btn-teal-custom">
-                    <i class="fas fa-play"></i> Start Exam Engine
-                </a>
-            </div>
-        </div>
-    </section>
+  <div class="btns">
+    <a class="btn android" id="android" href="https://play.google.com/store/apps/details?id=com.abubakar.vustudentsguide" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1zm11 8.5 2.6-2.6-10.5-6 7.9 8.6zm3.9-1.8 3 1.7c.7.4.7 1.4 0 1.8l-3 1.7-2.9-2.6 2.9-2.6zm-1.3 7.8-2.6-2.6-7.9 8.6 10.5-6z"/></svg>
+      <span><small>Get it on</small><b>Google Play</b></span>
+      <span class="arrow">&rarr;</span><span class="tag">YOUR DEVICE</span>
+    </a>
+    <a class="btn windows" id="windows" href="https://github.com/devv-abubakar/vustudentsguide/releases/latest/download/VU-Students-Guide-Setup.exe">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3V5.5zm8.4-1.1L21 3v8.5h-9.6V4.4zM3 12.5h7.4v7L3 18.5v-6zm8.4 0H21V21l-9.6-1.4v-7.1z"/></svg>
+      <span><small>Download for</small><b>Windows</b></span>
+      <span class="arrow">&darr;</span><span class="tag">YOUR DEVICE</span>
+    </a>
+  </div>
 
-    <section class="features-section">
-        <div class="container">
-            <div class="row text-center mb-5">
-                <div class="col-12">
-                    <h2 class="section-header">Why Choose Our Platform?</h2>
-                    <p class="text-muted" style="font-size: 1.1rem;">Powerful features designed specifically for Virtual University success.</p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper">
-                            <i class="fas fa-laptop-code feature-icon"></i>
-                        </div>
-                        <h4 class="feature-title">Real Exam Interface</h4>
-                        <p class="text-muted">Practice in an environment identical to the official VUTES system. Build muscle memory and eliminate exam day anxiety.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper">
-                            <i class="fas fa-robot feature-icon" style="color: #8950fc;"></i>
-                        </div>
-                        <h4 class="feature-title">AI-Assisted Learning</h4>
-                        <p class="text-muted">Leverage powerful AI integrations to instantly solve complex quizzes and understand difficult core concepts.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper">
-                            <i class="fas fa-file-download feature-icon" style="color: #34bfa3;"></i>
-                        </div>
-                        <h4 class="feature-title">Extensive Resources</h4>
-                        <p class="text-muted">Gain instant access to a massive archive of past papers, short notes, and study materials directly on your device.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <p class="note">Windows 10 or 11 &middot; If Windows says <b>"protected your PC"</b>,<br>click <b>More info</b> &rarr; <b>Run anyway</b></p>
+  <p class="foot"><a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; Not an official app of Virtual University</p>
+</main>
 
-    <div class="container">
-        <section class="app-banner">
-            <h2>Take Your Prep Anywhere!</h2>
-            <p style="font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 0 auto;">Download the official Android application. Get instant access to AI quiz solvers, lecture skipping tools, and comprehensive past papers on the go.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.abubakar.vustudentsguide&hl=en" target="_blank" class="btn-google-play">
-                <i class="fab fa-google-play"></i> Get it on Google Play
-            </a>
-        </section>
-    </div>
-
-    <footer class="footer" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-5 text-left mb-4">
-                    <h3 class="text-white font-weight-bold mb-3"><i class="fas fa-graduation-cap" style="color: #8950fc;"></i> VU Students Guide</h3>
-                    <p>Empowering Virtual University students with cutting-edge tools, mock exams, and an intelligent academic companion to secure the best grades.</p>
-                </div>
-                <div class="col-md-2"></div>
-                <div class="col-md-5 text-left">
-                    <h4 class="text-white mb-4">Contact Developer</h4>
-                    
-                    <div class="contact-box">
-                        <i class="fab fa-whatsapp contact-icon"></i>
-                        <div class="contact-info">
-                            <h5>WhatsApp Support</h5>
-                            <a href="https://wa.me/923164458624" target="_blank">+92 316 4458624</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-box">
-                        <i class="fas fa-envelope contact-icon" style="color: #2f74ad;"></i>
-                        <div class="contact-info">
-                            <h5>Email Inquiries</h5>
-                            <a href="mailto:devv.abubakar@gmail.com">devv.abubakar@gmail.com</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2026 VU Students Guide. Developed with <i class="fas fa-heart text-danger"></i> by Abu Bakar.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+// Jis device se khola, us ka button upar aur "Your device" ke nishan ke saath
+const ua = navigator.userAgent, a = document.getElementById('android'), w = document.getElementById('windows');
+if (/Android/i.test(ua)) a.classList.add('mine');
+else if (/Windows/i.test(ua)) { w.classList.add('mine'); w.parentNode.insertBefore(w, a); }
+</script>
 </body>
 </html>
